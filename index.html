@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Field of Engineering Management - Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+        .flip-card-front {
+            background-color: #ffffff;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+        }
+        .flip-card-back {
+            background-color: #2563eb;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .chart-bar { transition: height 1s ease-out; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-cogs text-blue-600 text-2xl"></i>
+                    <span class="font-bold text-xl text-slate-900 hidden sm:block">EngManagement<span class="text-blue-600">101</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#overview" class="hover:text-blue-600 transition">Overview</a>
+                    <a href="#functions" class="hover:text-blue-600 transition">Functions</a>
+                    <a href="#levels" class="hover:text-blue-600 transition">Org Levels</a>
+                    <a href="#process" class="hover:text-blue-600 transition">Process</a>
+                    <a href="#success" class="hover:text-blue-600 transition">Success</a>
+                    <a href="#case" class="hover:text-blue-600 transition">Case Study</a>
+                </div>
+                <button onclick="document.getElementById('quiz-modal').classList.remove('hidden')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition shadow-lg hover:shadow-blue-500/30">
+                    Take Quiz
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="overview" class="pt-32 pb-20 px-4 bg-gradient-to-br from-slate-900 to-blue-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/blueprint.png')]"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">The Field of Engineering Management</h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-light leading-relaxed">
+                Combining technical knowledge with the ability to organize and coordinate worker power, materials, machinery, and money.
+            </p>
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+                    <div class="text-3xl font-bold text-blue-300">5000+</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-widest mt-1">Years of History</div>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+                    <div class="text-3xl font-bold text-blue-300">10</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-widest mt-1">Core Functions</div>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+                    <div class="text-3xl font-bold text-blue-300">3</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-widest mt-1">Org Levels</div>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+                    <div class="text-3xl font-bold text-blue-300">4</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-widest mt-1">Process Steps</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+        <!-- History & Context -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Historical Context</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    From the stone bladed axe (6000 B.C.) to the Pyramids of Egypt, and modern-day computer chips, engineers have been indispensable. Today, engineers are needed more than ever to solve global challenges.
+                </p>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-semibold text-slate-800 mb-3">Current Global Challenges for Engineers:</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Production of food for growing population</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Elimination of air and water pollution</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Energy demand and solid waste disposal</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Increasing demand for mobility & communication</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="relative h-64 md:h-80 bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-200">
+                <div class="text-center">
+                    <i class="fas fa-history text-6xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-500 font-medium">Evolution of Engineering</p>
+                    <div class="flex gap-2 mt-4 justify-center">
+                        <span class="px-2 py-1 bg-slate-200 rounded text-xs">Stone Tools</span>
+                        <span class="px-2 py-1 bg-slate-200 rounded text-xs">Pyramids</span>
+                        <span class="px-2 py-1 bg-slate-200 rounded text-xs">Steam Engine</span>
+                        <span class="px-2 py-1 bg-slate-200 rounded text-xs">Microchips</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Scope of Work</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">The 10 Functions of Engineering</h2>
+                <p class="text-slate-600 mt-2">Click a card to reveal the definition.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-microscope text-3xl text-blue-500 mb-3"></i>
+                            <h3 class="font-bold">Research</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Learning about nature and codifying knowledge into usable theories.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-drafting-compass text-3xl text-purple-500 mb-3"></i>
+                            <h3 class="font-bold">Design & Dev</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Turning a product concept into a finished physical item.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-vials text-3xl text-green-500 mb-3"></i>
+                            <h3 class="font-bold">Testing</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Verifying new products or parts for workability.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-industry text-3xl text-orange-500 mb-3"></i>
+                            <h3 class="font-bold">Manufacturing</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Directly in charge of production personnel or product responsibility.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-hard-hat text-3xl text-yellow-500 mb-3"></i>
+                            <h3 class="font-bold">Construction</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">In charge of construction personnel or quality of the process.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-handshake text-3xl text-red-500 mb-3"></i>
+                            <h3 class="font-bold">Sales</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Assisting customers to meet needs requiring technical expertise.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 7 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-lightbulb text-3xl text-indigo-500 mb-3"></i>
+                            <h3 class="font-bold">Consulting</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Providing specialized services to individuals or organizations.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 8 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-landmark text-3xl text-slate-500 mb-3"></i>
+                            <h3 class="font-bold">Government</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Regulating, monitoring, and controlling activities of institutions.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 9 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-chalkboard-teacher text-3xl text-teal-500 mb-3"></i>
+                            <h3 class="font-bold">Teaching</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Educating future engineers; may lead to academic management.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 10 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-users-cog text-3xl text-blue-800 mb-3"></i>
+                            <h3 class="font-bold">Management</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm">Managing groups of people performing specific tasks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organization Levels Section -->
+        <section id="levels" class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Organization Levels & Skills</h2>
+                    <p class="text-slate-600 mb-6">
+                        Organizations are classified by the degree of engineering jobs. The level determines the opportunity for engineers to reach top management.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 border-l-4 border-blue-200 bg-slate-50 hover:bg-blue-50 transition cursor-pointer" onmouseover="updateChart(1)">
+                            <h3 class="font-bold text-slate-800">Level 1: Minimal Engineering</h3>
+                            <p class="text-sm text-slate-600">Examples: Retailing firms. <br>Slim chance for engineer to be GM unless they own it.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-blue-400 bg-slate-50 hover:bg-blue-50 transition cursor-pointer" onmouseover="updateChart(2)">
+                            <h3 class="font-bold text-slate-800">Level 2: Moderate Engineering</h3>
+                            <p class="text-sm text-slate-600">Examples: Transportation companies. <br>Engineers may head engineering divisions; need for management skills is felt.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-blue-600 bg-slate-50 hover:bg-blue-50 transition cursor-pointer" onmouseover="updateChart(3)">
+                            <h3 class="font-bold text-slate-800">Level 3: High Engineering</h3>
+                            <p class="text-sm text-slate-600">Examples: Construction firms. <br>Biggest opportunity for President/GM. Management skills are crucial.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Chart Visualization -->
+                <div class="flex flex-col justify-end h-full">
+                    <div class="bg-slate-900 rounded-xl p-6 text-white h-80 relative flex items-end justify-around pb-12">
+                        <p class="absolute top-4 left-4 font-mono text-xs text-slate-400">Figure 1.1: Management Skills Required</p>
+                        
+                        <!-- Y Axis Label -->
+                        <div class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs text-slate-400 tracking-wider">SKILLS REQUIRED</div>
+
+                        <!-- Bar 1 -->
+                        <div class="group relative flex flex-col items-center w-1/4">
+                            <div id="bar-1" class="chart-bar bg-blue-300 w-full rounded-t-sm relative opacity-60" style="height: 30%;">
+                                <div class="absolute -top-8 w-full text-center text-xs opacity-0 group-hover:opacity-100 transition">Low</div>
+                            </div>
+                            <span class="mt-4 text-xs font-bold uppercase">Level 1</span>
+                        </div>
+
+                        <!-- Bar 2 -->
+                        <div class="group relative flex flex-col items-center w-1/4">
+                            <div id="bar-2" class="chart-bar bg-blue-500 w-full rounded-t-sm relative opacity-60" style="height: 60%;">
+                                <div class="absolute -top-8 w-full text-center text-xs opacity-0 group-hover:opacity-100 transition">Med</div>
+                            </div>
+                            <span class="mt-4 text-xs font-bold uppercase">Level 2</span>
+                        </div>
+
+                        <!-- Bar 3 -->
+                        <div class="group relative flex flex-col items-center w-1/4">
+                            <div id="bar-3" class="chart-bar bg-blue-600 w-full rounded-t-sm relative opacity-100 shadow-[0_0_15px_rgba(37,99,235,0.5)]" style="height: 90%;">
+                                <div class="absolute -top-8 w-full text-center text-xs opacity-0 group-hover:opacity-100 transition">High</div>
+                            </div>
+                            <span class="mt-4 text-xs font-bold uppercase">Level 3</span>
+                        </div>
+                        
+                        <!-- Line overlay -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" style="bottom: 3rem;">
+                            <line x1="15%" y1="70%" x2="85%" y2="10%" stroke="white" stroke-width="2" stroke-dasharray="4" opacity="0.5" />
+                        </svg>
+                    </div>
+                    <p class="text-center text-xs text-slate-500 mt-4">Hover over the levels on the left to highlight the chart.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Management Process -->
+        <section id="process" class="relative">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">The Management Process</h2>
+                <p class="text-slate-600 mt-2 max-w-2xl mx-auto">Management is the "creative problem-solving process of planning, organizing, leading, and controlling an organization's resources."</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fas fa-map text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">1. Planning</h3>
+                    <p class="text-sm text-slate-600">Identifying objectives and determining methods to achieve them.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-4">
+                        <i class="fas fa-sitemap text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">2. Organizing</h3>
+                    <p class="text-sm text-slate-600">Determining resource needs and assigning specific tasks to specific persons.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-4">
+                        <i class="fas fa-flag text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">3. Leading</h3>
+                    <p class="text-sm text-slate-600">Directing and motivating staff to ensure activities are in the right direction.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-600 mb-4">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">4. Controlling</h3>
+                    <p class="text-sm text-slate-600">Monitoring performance to match the plan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Requirements Strip -->
+        <section class="bg-slate-800 rounded-xl p-8 text-white mb-8">
+            <h3 class="text-lg font-bold border-b border-slate-600 pb-2 mb-4"><i class="fas fa-clipboard-list mr-2"></i>Job Requirements for Engineer Managers</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 px-2 py-1 rounded text-xs font-bold">1</span>
+                    <span>Bachelor's Degree in Engineering</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 px-2 py-1 rounded text-xs font-bold">2</span>
+                    <span>Few years pure engineering experience</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 px-2 py-1 rounded text-xs font-bold">3</span>
+                    <span>Training in Supervision</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 px-2 py-1 rounded text-xs font-bold">4</span>
+                    <span>Special Training in Eng. Management</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Factors -->
+        <section id="success" class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-8 text-center">How to Become a Successful Engineer Manager</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Ability -->
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10">
+                        <div class="text-blue-400 text-4xl mb-4"><i class="fas fa-brain"></i></div>
+                        <h3 class="text-xl font-bold mb-3">1. Ability</h3>
+                        <p class="text-sm text-slate-300 mb-4">Capacity to achieve objectives effectively and efficiently.</p>
+                        <div class="text-xs bg-black/20 p-2 rounded">
+                            <strong>Effectiveness:</strong> Getting the job done.<br>
+                            <strong>Efficiency:</strong> Output vs Input ratio.
+                        </div>
+                    </div>
+
+                    <!-- Motivation -->
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10">
+                        <div class="text-purple-400 text-4xl mb-4"><i class="fas fa-fire"></i></div>
+                        <h3 class="text-xl font-bold mb-3">2. Motivation to Manage</h3>
+                        <p class="text-sm text-slate-300 mb-2">Based on John B. Miner's dimensions:</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside">
+                            <li>Favorable attitude to authority</li>
+                            <li>Desire to compete (games/work)</li>
+                            <li>Desire to take charge</li>
+                            <li>Desire to exercise power</li>
+                            <li>Desire to stand out</li>
+                            <li>Sense of responsibility</li>
+                        </ul>
+                    </div>
+
+                    <!-- Opportunity -->
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10">
+                        <div class="text-green-400 text-4xl mb-4"><i class="fas fa-door-open"></i></div>
+                        <h3 class="text-xl font-bold mb-3">3. Opportunity</h3>
+                        <p class="text-sm text-slate-300">Requires two things:</p>
+                        <ul class="mt-2 text-sm space-y-2">
+                            <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Obtaining a suitable managerial job.</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Finding a supportive climate (recognition & rewards).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Study Section -->
+        <section id="case" class="border-t border-slate-200 pt-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Case Study 1</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Alma Electronics: I'll Dream of You</h2>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-100 mb-8">
+                    <h3 class="font-bold text-lg mb-4 text-slate-800">The Situation</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Mr. Andy Mallari owns a successful radio/appliance shop in Cabanatuan City. Starting in 1979, he grew from a small shop to owning a building and branches in other towns.
+                    </p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Inspired by his friend Estelito Chan, who owns an assembly plant in Manila, Mallari wants to expand from sales/repair to <strong>manufacturing (assembly)</strong>. He has three intelligent sons and wants to send his eldest to engineering school to help realize this dream.
+                    </p>
+                    <div class="bg-yellow-50 p-4 border-l-4 border-yellow-400 text-sm text-slate-700">
+                        <strong>The Dilemma:</strong> Which engineering course should his son take to best support an appliance assembly plant?
+                    </div>
+                </div>
+
+                <!-- Interactive Decision Tool -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-4">Advisor Tool: Help Mr. Mallari Choose</h4>
+                    <p class="text-sm text-slate-500 mb-4">Based on the text and the goal of an "Appliance Assembly Plant", which degree is most immediately relevant?</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button onclick="checkCaseAnswer('civil')" class="case-btn p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left">
+                            <div class="font-bold mb-1">Civil Engineering</div>
+                            <div class="text-xs text-slate-500">Focus on infrastructure & construction.</div>
+                        </button>
+                        <button onclick="checkCaseAnswer('ece')" class="case-btn p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left">
+                            <div class="font-bold mb-1">Electronics Eng.</div>
+                            <div class="text-xs text-slate-500">Focus on circuits, devices & communications.</div>
+                        </button>
+                        <button onclick="checkCaseAnswer('chem')" class="case-btn p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left">
+                            <div class="font-bold mb-1">Chemical Engineering</div>
+                            <div class="text-xs text-slate-500">Focus on chemical processes & materials.</div>
+                        </button>
+                    </div>
+                    <div id="case-feedback" class="mt-4 p-4 rounded hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center text-sm">
+        <p>&copy; 2025 Engineering Management Interactive Guide. Based on Chapter 1 of the provided text.</p>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-6 bg-blue-600 text-white flex justify-between items-center">
+                <h3 class="text-xl font-bold">Knowledge Check</h3>
+                <button onclick="document.getElementById('quiz-modal').classList.add('hidden')" class="hover:bg-blue-700 p-2 rounded"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto" id="quiz-content">
+                <!-- Question 1 -->
+                <div class="mb-6">
+                    <p class="font-semibold text-slate-800 mb-3">1. Which ancient tool is mentioned as an early engineering achievement (6000-3000 B.C.)?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q1" value="wheel" class="text-blue-600"> <span>The Wheel</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q1" value="axe" class="text-blue-600"> <span>The Stone Bladed Axe</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q1" value="steam" class="text-blue-600"> <span>Steam Engine</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="mb-6">
+                    <p class="font-semibold text-slate-800 mb-3">2. Which level of organization provides the biggest opportunity for an engineer to become President/GM?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q2" value="1" class="text-blue-600"> <span>Level 1 (Low Engineering)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q2" value="2" class="text-blue-600"> <span>Level 2 (Moderate Engineering)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q2" value="3" class="text-blue-600"> <span>Level 3 (High Engineering)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="mb-6">
+                    <p class="font-semibold text-slate-800 mb-3">3. Efficiency is best described as:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q3" value="effective" class="text-blue-600"> <span>Whether objectives are accomplished</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q3" value="efficient" class="text-blue-600"> <span>The relative amount of resources used to obtain effectiveness</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="mb-6">
+                    <p class="font-semibold text-slate-800 mb-3">4. According to Kreitner, what are the three preconditions for success?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q4" value="wrong" class="text-blue-600"> <span>Money, Power, Fame</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q4" value="right" class="text-blue-600"> <span>Ability, Motivation to Manage, Opportunity</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="q4" value="wrong2" class="text-blue-600"> <span>Planning, Leading, Controlling</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-6 border-t bg-slate-50 flex justify-end space-x-3">
+                <button onclick="document.getElementById('quiz-modal').classList.add('hidden')" class="px-4 py-2 text-slate-600 hover:text-slate-800">Close</button>
+                <button onclick="submitQuiz()" class="px-6 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700 transition">Submit Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart Logic
+        function updateChart(level) {
+            const bar1 = document.getElementById('bar-1');
+            const bar2 = document.getElementById('bar-2');
+            const bar3 = document.getElementById('bar-3');
+            
+            // Reset
+            bar1.style.opacity = '0.4';
+            bar2.style.opacity = '0.4';
+            bar3.style.opacity = '0.4';
+            bar1.classList.remove('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+            bar2.classList.remove('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+            bar3.classList.remove('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+
+            if(level === 1) {
+                bar1.style.opacity = '1';
+                bar1.classList.add('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+            } else if(level === 2) {
+                bar2.style.opacity = '1';
+                bar2.classList.add('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+            } else {
+                bar3.style.opacity = '1';
+                bar3.classList.add('shadow-[0_0_15px_rgba(37,99,235,0.5)]');
+            }
+        }
+
+        // Case Study Logic
+        function checkCaseAnswer(choice) {
+            const feedback = document.getElementById('case-feedback');
+            feedback.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-red-700', 'text-green-700');
+            
+            if (choice === 'ece') {
+                feedback.classList.add('bg-green-100', 'text-green-700');
+                feedback.innerHTML = `<strong>Excellent Choice!</strong><br>Since Mr. Mallari deals with "transistor radios", "electronic parts", and wants to build an "appliance assembly plant", Electronics Engineering (ECE) is the most directly relevant technical specialization for the core product.`;
+            } else if (choice === 'civil') {
+                feedback.classList.add('bg-yellow-100', 'text-yellow-700');
+                feedback.innerHTML = `<strong>Good, but maybe not the best.</strong><br>Civil Engineering is great for constructing the factory building itself (Level 3 firm type), but the core business is <em>electronics assembly</em>. Electronics Engineering might be more critical for product quality and design.`;
+            } else {
+                feedback.classList.add('bg-yellow-100', 'text-yellow-700');
+                feedback.innerHTML = `<strong>Consider this...</strong><br>Chemical Engineering focuses on processes and materials. While useful for certain manufacturing aspects (plastics casings, etc.), Electronics Engineering is more central to the <em>functioning</em> of radios and appliances.`;
+            }
+        }
+
+        // Quiz Logic
+        function submitQuiz() {
+            const answers = {
+                q1: 'axe',
+                q2: '3',
+                q3: 'efficient',
+                q4: 'right'
+            };
+            
+            let score = 0;
+            let total = 4;
+            let feedbackMsg = "";
+
+            // Check Q1
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            if(q1 && q1.value === answers.q1) score++;
+
+            // Check Q2
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            if(q2 && q2.value === answers.q2) score++;
+
+            // Check Q3
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            if(q3 && q3.value === answers.q3) score++;
+
+            // Check Q4
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            if(q4 && q4.value === answers.q4) score++;
+
+            const percentage = (score / total) * 100;
+            
+            if(percentage === 100) feedbackMsg = "Perfect Score! You're ready to manage.";
+            else if(percentage >= 75) feedbackMsg = "Great job! Almost there.";
+            else feedbackMsg = "Review the sections and try again.";
+
+            alert(`You scored ${score}/${total} (${percentage}%).\n\n${feedbackMsg}`);
+            
+            if(percentage === 100) {
+                 document.getElementById('quiz-modal').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
